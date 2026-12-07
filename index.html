@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Увидимся 60+</title>
+<meta name="description" content="Встречи, клубы и знакомства рядом с домом для людей 60+">
+<meta name="theme-color" content="#1F4D3A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Увидимся">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F3EC;--card:#fff;--ink:#1B1F1D;--mute:#4A524E;--line:#E3DDCF;--g:#1F4D3A;--gInk:#fff;--gSoft:#E1EDE6;--y:#F2B705;--ySoft:#FFF4D1;--yInk:#6B4600;--red:#B3261E;--fs:19px;
+--st:env(safe-area-inset-top);--sb:env(safe-area-inset-bottom)}
+@media(prefers-color-scheme:dark){:root{--bg:#141816;--card:#1E2421;--ink:#EEF0EC;--mute:#B4BDB7;--line:#2E3632;--g:#7FC4A0;--gInk:#0E1F17;--gSoft:#21352B;--ySoft:#3A3115;--yInk:#F5D67A;--red:#F2948C}}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs)/1.45 'Golos Text',-apple-system,system-ui,sans-serif;overflow:hidden}
+h1,h2,h3,p{margin:0}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+#app{height:100%;max-width:560px;margin:0 auto;display:flex;flex-direction:column;position:relative}
+.scr{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:calc(var(--st) + 20px) 18px 24px;display:flex;flex-direction:column;gap:14px}
+.scr>*{flex-shrink:0}
+.h1{font-size:1.6em;line-height:1.1;font-weight:800;text-wrap:balance}
+.h2{font-size:1.25em;font-weight:800;line-height:1.2}
+.mute{color:var(--mute);font-size:.88em}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;margin:0 -18px;padding-inline:18px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:46px;padding:0 16px;border-radius:23px;border:2px solid var(--g);background:var(--card);color:var(--g);font-weight:600;font-size:.88em}
+.chip.on{background:var(--g);color:var(--gInk)}
+.card{background:var(--card);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:8px;border:2px solid transparent;text-align:left;width:100%}
+button.card:active{border-color:var(--g)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tag{background:var(--gSoft);color:var(--g);font-weight:700;font-size:.78em;padding:4px 10px;border-radius:8px;white-space:nowrap}
+.tag.y{background:var(--ySoft);color:var(--yInk)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.who{color:var(--g);font-weight:600;font-size:.85em}
+.btn{min-height:58px;border-radius:16px;font-weight:800;font-size:1.02em;border:none;background:var(--y);color:#1B1F1D;width:100%;padding:0 14px;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn.alt{background:var(--card);color:var(--g);border:2px solid var(--g);font-weight:600}
+.btn.done{background:var(--gSoft);color:var(--g)}
+.btn.danger{background:none;color:var(--red);border:2px solid var(--red);font-weight:600}
+.btn:disabled{opacity:.55}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.back{align-self:flex-start;min-height:44px;border:none;background:none;color:var(--g);font-weight:600;display:flex;align-items:center;gap:6px;padding:0}
+.ava{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;color:#1B1F1D;flex:none;overflow:hidden;background:#D9C7A3}
+.ava img,.big-ph img{width:100%;height:100%;object-fit:cover}
+.big-ph{width:100%;aspect-ratio:4/3;border-radius:18px;background:#D9C7A3;display:flex;align-items:center;justify-content:center;font-size:72px;font-weight:800;color:rgba(27,31,29,.5);overflow:hidden;position:relative}
+.ok{position:absolute;top:12px;right:12px;background:#fff;color:#1F4D3A;font-size:14px;font-weight:700;padding:4px 10px;border-radius:8px}
+.tip{background:var(--ySoft);border:2px solid var(--y);border-radius:16px;padding:14px;color:var(--yInk);font-size:.88em;display:flex;flex-direction:column;gap:8px;text-align:left}
+nav.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(var(--sb) + 6px);flex:none}
+nav.tabs button{border:none;background:none;min-height:60px;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--mute);font-size:14px;position:relative}
+nav.tabs button.on{color:var(--g);font-weight:700}
+.dot{position:absolute;top:2px;left:calc(50% + 6px);background:#D93A1E;color:#fff;font-size:12px;min-width:20px;height:20px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:700;padding:0 5px}
+.msgs{display:flex;flex-direction:column;gap:8px}
+.m{max-width:82%;padding:10px 14px;border-radius:18px 18px 18px 4px;background:var(--card);white-space:pre-wrap;overflow-wrap:anywhere}
+.m.me{align-self:flex-end;background:var(--g);color:var(--gInk);border-radius:18px 18px 4px 18px}
+.m img{display:block;max-width:100%;border-radius:12px;min-height:80px;background:var(--line)}
+.m time{display:block;font-size:12px;opacity:.7;margin-top:2px}
+.day{align-self:center;font-size:13px;color:var(--mute);margin:6px 0}
+.chathead{padding:calc(var(--st) + 10px) 14px 10px;background:var(--card);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;flex:none}
+.composer{display:flex;gap:8px;padding:10px 12px calc(var(--sb) + 10px);background:var(--card);border-top:1px solid var(--line);flex:none;align-items:flex-end}
+.composer textarea{flex:1;min-height:52px;max-height:140px;border-radius:16px;border:2px solid var(--line);padding:12px 14px;background:var(--bg);font-size:17px;resize:none}
+.round{width:52px;height:52px;border-radius:50%;border:none;background:var(--g);color:var(--gInk);display:flex;align-items:center;justify-content:center;flex:none;cursor:pointer}
+.round.soft{background:var(--gSoft);color:var(--g)}
+.opt{min-height:54px;border-radius:16px;border:2px solid var(--line);background:var(--card);font-weight:600;text-align:left;padding:10px 16px;width:100%}
+.opt.on{border-color:var(--g);background:var(--gSoft);color:var(--g)}
+.field{display:flex;flex-direction:column;gap:6px;font-weight:600}
+.field input,.field textarea,.field select{min-height:56px;border-radius:16px;border:2px solid var(--line);padding:12px 16px;background:var(--card);font-size:max(16px,1em);font-weight:400;width:100%}
+.field textarea{min-height:110px;resize:vertical}
+.field small{font-weight:400;color:var(--mute);font-size:.82em}
+.steps{display:flex;gap:6px}.steps i{flex:1;height:6px;border-radius:3px;background:var(--line)}.steps i.on{background:var(--g)}
+.toast{position:fixed;left:16px;right:16px;bottom:calc(var(--sb) + 96px);max-width:520px;margin:0 auto;background:var(--ink);color:var(--bg);padding:14px 16px;border-radius:16px;font-weight:600;font-size:.9em;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none;z-index:9}
+.toast.show{opacity:1;transform:none}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;z-index:8}
+.sheet>div{background:var(--bg);width:100%;max-width:560px;border-radius:24px 24px 0 0;padding:22px 18px calc(var(--sb) + 22px);display:flex;flex-direction:column;gap:12px;max-height:90%;overflow:auto}
+.list{display:flex;flex-direction:column;gap:8px}
+.list>button{display:flex;align-items:center;gap:12px;width:100%;border:none;background:var(--card);border-radius:16px;padding:12px 14px;text-align:left;min-height:72px}
+.empty{text-align:center;color:var(--mute);padding:36px 10px}
+.vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
+.upl{cursor:pointer}.upl:focus-within{outline:3px solid var(--y);outline-offset:2px}
+.code{letter-spacing:.4em;text-align:center;font-size:1.4em !important;font-weight:700 !important}
+.load{flex:1;display:flex;align-items:center;justify-content:center;color:var(--mute)}
+.err{color:var(--red);font-size:.88em;font-weight:600}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<div id="app"><div class="load">Загрузка…</div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+{
+// ===== Настройки подключения (публичные ключи, их можно держать в коде) =====
+const SB_URL='https://azrywkbtqdqbxkagrblt.supabase.co';
+const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImF6cnl3a2J0cWRxYnhrYWdyYmx0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2NTIwMzEsImV4cCI6MjExMjIyODAzMX0.s4mtUlJGUd2cV4Q09rgd03mXnPLtoWVqE1K3CWyi37o';
+const SUPPORT_PHONE=''; // впишите номер поддержки, например '8 800 000-00-00'
+// ТЕСТОВЫЙ РЕЖИМ: вход по номеру + ПИН без СМС. Перед настоящим запуском поставьте false.
+const TEST_LOGIN=true;
+
+const app=document.getElementById('app');
+if(!window.supabase){app.innerHTML='<div class="load" style="padding:24px;text-align:center">Нет связи с интернетом.<br>Проверьте подключение и откройте приложение снова.</div>';throw new Error('no supabase')}
+const sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true}});
+
+const CATS=['Танцы','Прогулки','Клубы','Культура','Дача','Песни','Книги','Шахматы','Другое'];
+const INTERESTS=['Танцы','Прогулки','Клубы','Культура','Дача','Песни','Книги','Шахматы','Рукоделие','Рыбалка','Кулинария','Путешествия'];
+const SEEK=['Компанию на встречи','Друзей по интересам','Спутника жизни','Пока посмотрю'];
+const COLORS=['#D9C7A3','#B7D0C2','#F2D27A','#E8B9A6','#C9C3E6','#A9CCE3'];
+
+const IC={
+cal:'<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+ppl:'<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M15.5 14.5c2.6 0 4.8 1.6 5.5 4.5"/></svg>',
+msg:'<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>',
+me:'<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>',
+back:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
+send:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 12l16-8-6 16-3-7z"/></svg>',
+cam:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>',
+plus:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
+more:'<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>'};
+
+// ===== Состояние =====
+const S={user:null,me:null,priv:null,tab:'afisha',stack:[],filter:'Все',events:[],profiles:{},convs:[],lastMsg:{},unread:{},chat:null,msgs:[],signed:{},auth:{step:'phone',phone:'',busy:false,err:''},onb:{step:1,d:{interests:[]}},busy:false};
+const ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let skips=ls.get('uvid_skips',[]);
+
+// ===== Утилиты =====
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let tT;function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('show');clearTimeout(tT);tT=setTimeout(()=>el.classList.remove('show'),3000)}
+const age=p=>p&&p.birth_year?new Date().getFullYear()-p.birth_year:'';
+const col=id=>COLORS[[...String(id)].reduce((a,c)=>a+c.charCodeAt(0),0)%COLORS.length];
+const avaUrl=p=>p&&p.photo_path?`${SB_URL}/storage/v1/object/public/avatars/${p.photo_path.split('/').map(encodeURIComponent).join('/')}`:'';
+const ava=(p,size)=>{const u=avaUrl(p),s=size?`width:${size}px;height:${size}px;font-size:${Math.round(size*.4)}px;`:'';return `<span class="ava" style="${s}background:${col(p?.id)}">${u?`<img src="${esc(u)}" alt="" loading="lazy">`:esc((p?.name||'?')[0])}</span>`};
+const MON=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+const WD=['воскресенье','понедельник','вторник','среда','четверг','пятница','суббота'];
+function when(iso){const d=new Date(iso),n=new Date(),t=d.toTimeString().slice(0,5);const day=(a,b)=>a.toDateString()===b.toDateString();
+  const tm=new Date(n);tm.setDate(n.getDate()+1);
+  if(day(d,n))return `Сегодня · ${t}`;if(day(d,tm))return `Завтра · ${t}`;
+  const diff=(d-n)/864e5;if(diff>0&&diff<6)return `${WD[d.getDay()][0].toUpperCase()+WD[d.getDay()].slice(1)} · ${t}`;
+  return `${d.getDate()} ${MON[d.getMonth()]} · ${t}`}
+const hm=iso=>new Date(iso).toTimeString().slice(0,5);
+const dayLabel=iso=>{const d=new Date(iso),n=new Date();if(d.toDateString()===n.toDateString())return 'Сегодня';const y=new Date(n);y.setDate(n.getDate()-1);if(d.toDateString()===y.toDateString())return 'Вчера';return `${d.getDate()} ${MON[d.getMonth()]}`};
+const people=n=>{const a=n%10,b=n%100;return n+' '+(a===1&&b!==11?'человек':(a>=2&&a<=4&&(b<12||b>14))?'человека':'человек')};
+function fail(e,msg){console.error(e);toast(msg||'Что-то пошло не так. Проверьте интернет и попробуйте ещё раз.')}
+function shrink(file,max){return new Promise((ok,no)=>{if(!file||!/^image\//.test(file.type))return no(new Error('type'));
+  const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');
+  c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?ok(b):no(new Error('blob')),'image/jpeg',.82)};
+  im.onerror=()=>{URL.revokeObjectURL(u);no(new Error('read'))};im.src=u})}
+function normPhone(v){let d=String(v).replace(/\D/g,'');if(d.length===11&&d[0]==='8')d='7'+d.slice(1);if(d.length===10)d='7'+d;return d.length===11&&d[0]==='7'?'+'+d:''}
+function setFont(big){document.documentElement.style.setProperty('--fs',big?'22px':'19px');ls.set('uvid_big',!!big)}
+setFont(ls.get('uvid_big',false));
+
+// ===== Данные =====
+async function loadMe(){
+  const {data:{user}}=await sb.auth.getUser();S.user=user;if(!user){S.me=null;return}
+  const [{data:me},{data:priv}]=await Promise.all([sb.from('profiles').select('*').eq('id',user.id).maybeSingle(),sb.from('profile_private').select('*').eq('user_id',user.id).maybeSingle()]);
+  S.me=me;S.priv=priv;if(me)S.profiles[me.id]=me;if(priv)setFont(priv.big_font)}
+async function loadProfiles(ids){ids=[...new Set(ids)].filter(i=>i&&!S.profiles[i]);if(!ids.length)return;
+  const {data,error}=await sb.from('profiles').select('id,name,birth_year,gender,city,about,seek,interests,photo_path,verified').in('id',ids);if(error)throw error;data.forEach(p=>S.profiles[p.id]=p)}
+async function loadEvents(){
+  const from=new Date(Date.now()-3*36e5).toISOString();
+  const {data,error}=await sb.from('events').select('*,event_attendees(user_id)').gte('starts_at',from).order('starts_at').limit(200);if(error)throw error;
+  S.events=data;await loadProfiles(data.flatMap(e=>[e.created_by,...e.event_attendees.map(a=>a.user_id)]))}
+async function loadConvs(){
+  const {data:cs,error}=await sb.from('conversations').select('*').order('created_at',{ascending:false});if(error)throw error;S.convs=cs;
+  const ids=cs.map(c=>c.id);S.lastMsg={};S.unread={};
+  if(ids.length){const {data:ms,error:e2}=await sb.from('messages').select('id,conversation_id,sender_id,body,photo_path,created_at,read_at').in('conversation_id',ids).order('created_at',{ascending:false}).limit(1000);if(e2)throw e2;
+    ms.forEach(m=>{if(!S.lastMsg[m.conversation_id])S.lastMsg[m.conversation_id]=m;if(m.sender_id!==S.user.id&&!m.read_at)S.unread[m.conversation_id]=(S.unread[m.conversation_id]||0)+1})}
+  await loadProfiles(cs.map(other))}
+const other=c=>c.user_a===S.user.id?c.user_b:c.user_a;
+let allPeople=null;
+async function loadPeople(){
+  const [{data,error},{data:bl}]=await Promise.all([sb.from('profiles').select('id,name,birth_year,gender,city,about,seek,interests,photo_path,verified').neq('id',S.user.id).order('created_at',{ascending:false}).limit(300),sb.from('blocks').select('blocked')]);
+  if(error)throw error;const blocked=new Set((bl||[]).map(b=>b.blocked));data.forEach(p=>S.profiles[p.id]=p);
+  const mine=new Set(S.me.interests||[]);const myEv=new Set(S.events.filter(e=>e.event_attendees.some(a=>a.user_id===S.user.id)).map(e=>e.id));
+  const score=p=>(p.interests||[]).filter(i=>mine.has(i)).length+(S.events.some(e=>myEv.has(e.id)&&e.event_attendees.some(a=>a.user_id===p.id))?5:0)+(p.city&&S.me.city&&p.city.toLowerCase()===S.me.city.toLowerCase()?2:0);
+  allPeople=data.filter(p=>!blocked.has(p.id)).sort((a,b)=>score(b)-score(a))}
+async function signChat(paths){paths=paths.filter(p=>p&&!S.signed[p]);if(!paths.length)return;
+  const {data}=await sb.storage.from('chat').createSignedUrls(paths,3600);(data||[]).forEach(x=>{if(x.signedUrl)S.signed[x.path]=x.signedUrl})}
+
+// ===== Экраны: вход =====
+function authView(){const a=S.auth;
+  if(TEST_LOGIN)return `<div class="scr" style="justify-content:center">
+    <div style="display:flex;justify-content:center"><img src="icon-180.png" alt="" width="96" height="96" style="border-radius:24px"></div>
+    <h1 class="h1" style="text-align:center;font-size:2em">Увидимся 60+</h1>
+    <p style="text-align:center">Встречи, клубы и прогулки рядом с домом. И новые друзья — на каждой из них.</p>
+    <div class="tip"><b>Тестовая версия</b>Вход без СМС. В первый раз придумайте ПИН-код из 4 цифр и запомните его — с ним вы будете входить и дальше.</div>
+    <form data-f="test" style="display:flex;flex-direction:column;gap:12px">
+      <label class="field">Ваш номер телефона<input id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 900 123-45-67" value="${esc(a.phone)}" required></label>
+      <label class="field">ПИН-код из 4 цифр<input id="pin" class="code" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="current-password" required></label>
+      ${a.err?`<div class="err">${esc(a.err)}</div>`:''}
+      <button class="btn" ${a.busy?'disabled':''}>${a.busy?'Входим…':'Войти'}</button>
+    </form></div>`;
+  if(a.step==='phone')return `<div class="scr" style="justify-content:center">
+    <div style="display:flex;justify-content:center"><img src="icon-180.png" alt="" width="96" height="96" style="border-radius:24px"></div>
+    <h1 class="h1" style="text-align:center;font-size:2em">Увидимся 60+</h1>
+    <p style="text-align:center">Встречи, клубы и прогулки рядом с домом. И новые друзья — на каждой из них.</p>
+    <form data-f="phone" style="display:flex;flex-direction:column;gap:12px">
+      <label class="field">Ваш номер телефона<input id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 900 123-45-67" value="${esc(a.phone)}" required></label>
+      ${a.err?`<div class="err">${esc(a.err)}</div>`:''}
+      <button class="btn" ${a.busy?'disabled':''}>${a.busy?'Отправляем…':'Получить код по СМС'}</button>
+    </form>
+    <p class="mute" style="text-align:center">Без паролей. Пришлём СМС с кодом из 6 цифр.</p></div>`;
+  return `<div class="scr" style="justify-content:center">
+    <button class="back" data-a="authback">${IC.back} Другой номер</button>
+    <h1 class="h1">Введите код из СМС</h1><p class="mute">Мы отправили его на номер ${esc(a.phone)}</p>
+    <form data-f="code" style="display:flex;flex-direction:column;gap:12px">
+      <label class="field">Код<input id="cd" class="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*" required></label>
+      ${a.err?`<div class="err">${esc(a.err)}</div>`:''}
+      <button class="btn" ${a.busy?'disabled':''}>${a.busy?'Проверяем…':'Войти'}</button>
+    </form>
+    <button class="btn alt" data-a="resend" ${a.wait>0?'disabled':''}>${a.wait>0?`Отправить ещё раз через ${a.wait} с`:'Отправить код ещё раз'}</button></div>`}
+
+// ===== Экраны: анкета при первом входе =====
+function onbView(){const o=S.onb,d=o.d,dots=[1,2,3,4].map(i=>`<i class="${i<=o.step?'on':''}"></i>`).join('');
+  if(o.step===1)return `<div class="scr"><div class="steps">${dots}</div><h1 class="h1">Расскажите о себе</h1>
+    <form data-f="onb1" style="display:flex;flex-direction:column;gap:14px">
+      <label class="field">Как к вам обращаться<input id="o_name" maxlength="40" autocomplete="given-name" placeholder="Например, Галина" value="${esc(d.name||'')}" required></label>
+      <label class="field">Год рождения<input id="o_by" type="number" inputmode="numeric" min="1920" max="1975" placeholder="1958" value="${esc(d.birth_year||'')}" required><small>Приложение для людей от 50 лет. Видно будет только возраст.</small></label>
+      <div class="field">Вы<div class="grid2"><button type="button" class="opt ${d.gender==='f'?'on':''}" data-a="og" data-v="f">Женщина</button><button type="button" class="opt ${d.gender==='m'?'on':''}" data-a="og" data-v="m">Мужчина</button></div></div>
+      <label class="field">Город<input id="o_city" maxlength="60" autocomplete="address-level2" placeholder="Например, Тула" value="${esc(d.city||'')}" required></label>
+      <button class="btn">Дальше</button></form></div>`;
+  if(o.step===2)return `<div class="scr"><div class="steps">${dots}</div><h1 class="h1">Что вам интересно?</h1><p class="mute">Выберите сколько хотите — подберём встречи и людей</p>
+    <div class="grid2">${INTERESTS.map(t=>`<button class="opt ${d.interests.includes(t)?'on':''}" data-a="oi" data-v="${t}" aria-pressed="${d.interests.includes(t)}">${t}</button>`).join('')}</div>
+    <button class="btn" data-a="onext" data-v="3">Дальше</button></div>`;
+  if(o.step===3)return `<div class="scr"><div class="steps">${dots}</div><h1 class="h1">Кого хотели бы встретить?</h1>
+    ${SEEK.map(s=>`<button class="opt ${d.seek===s?'on':''}" data-a="os" data-v="${s}">${s}</button>`).join('')}
+    <label class="field">Пару слов о себе<textarea id="o_about" maxlength="600" placeholder="Например: люблю вальс, пеку пироги, ищу компанию для театра">${esc(d.about||'')}</textarea></label>
+    <button class="btn" data-a="onext" data-v="4">Дальше</button></div>`;
+  return `<div class="scr"><div class="steps">${dots}</div><h1 class="h1">Добавьте своё фото</h1><p class="mute">С фото вам будут писать охотнее. Лучше, где хорошо видно лицо.</p>
+    <div class="big-ph" style="background:var(--gSoft);color:var(--g)">${d.photoPreview?`<img src="${esc(d.photoPreview)}" alt="Ваше фото">`:IC.cam.replace(/24/g,'72')}</div>
+    <label class="btn alt upl">${IC.cam}${d.photoBlob?'Выбрать другое фото':'Загрузить фото'}<input class="vh" type="file" accept="image/*" data-up="onb"></label>
+    <button class="btn" data-a="ofinish" ${S.busy?'disabled':''}>${S.busy?'Сохраняем…':d.photoBlob?'Готово':'Пропустить и начать'}</button></div>`}
+
+// ===== Экраны: афиша =====
+function evCard(e){const g=e.event_attendees.some(a=>a.user_id===S.user.id),n=e.event_attendees.length,today=new Date(e.starts_at).toDateString()===new Date().toDateString();
+  return `<button class="card" data-a="open" data-v="${e.id}" style="${g?'border-color:var(--g)':''}">
+    <div class="row"><span class="tag ${today?'y':''}">${when(e.starts_at)}</span><span class="mute">${esc(e.category)}</span></div>
+    <h3 class="h2" style="font-size:1.12em">${esc(e.title)}</h3>
+    <div class="mute">${esc(e.place)}${e.city?', '+esc(e.city):''}${e.price?' · '+esc(e.price):''}</div>
+    <div class="who">${g?'✓ Вы идёте · ':''}${n?'Идут '+people(n):'Будьте первым!'}</div></button>`}
+function afishaView(){const f=S.filter,my=e=>e.event_attendees.some(a=>a.user_id===S.user.id);
+  const city=(S.me.city||'').toLowerCase();
+  let list=S.events.filter(e=>f==='Все'?true:f==='Мои'?my(e)||e.created_by===S.user.id:e.category===f);
+  list.sort((a,b)=>((b.city||'').toLowerCase()===city)-((a.city||'').toLowerCase()===city)||new Date(a.starts_at)-new Date(b.starts_at));
+  return `<div class="scr">
+    <div class="mute">Добрый день, ${esc(S.me.name)}!</div>
+    <div class="row"><h1 class="h1">Куда пойти</h1><button class="round" data-a="newev" aria-label="Создать встречу">${IC.plus}</button></div>
+    <div class="chips">${['Все','Мои',...CATS].map(c=>`<button class="chip ${f===c?'on':''}" data-a="filter" data-v="${c}">${c}</button>`).join('')}</div>
+    ${list.length?list.map(evCard).join(''):`<div class="empty">${f==='Мои'?'Вы пока никуда не записаны.':'Здесь пока нет встреч.'}<br><br>Знаете хорошее место? Создайте встречу сами — кнопка «+» вверху.</div>`}
+  </div>`}
+function eventView(id){const e=S.events.find(x=>x.id===id);if(!e)return `<div class="scr"><button class="back" data-a="pop">${IC.back} Назад</button><div class="empty">Встреча не найдена или отменена</div></div>`;
+  const g=e.event_attendees.some(a=>a.user_id===S.user.id),org=S.profiles[e.created_by],mine=e.created_by===S.user.id;
+  const ppl=e.event_attendees.map(a=>S.profiles[a.user_id]).filter(Boolean);
+  return `<div class="scr">
+    <button class="back" data-a="pop">${IC.back} Назад</button>
+    <span class="tag" style="align-self:flex-start">${esc(e.category)}</span>
+    <h1 class="h1">${esc(e.title)}</h1>
+    <div><b>Когда:</b> ${when(e.starts_at)}<br><b>Где:</b> ${esc(e.place)}${e.city?', '+esc(e.city):''}<br><b>Цена:</b> ${esc(e.price||'бесплатно')}</div>
+    ${e.description?`<p style="white-space:pre-wrap">${esc(e.description)}</p>`:''}
+    ${org?`<button class="row" data-a="person" data-v="${org.id}" style="border:none;background:none;padding:0;justify-content:flex-start;text-align:left;min-height:52px">${ava(org,40)}<span><span class="mute">Организатор</span><br>${esc(org.name)}</span></button>`:''}
+    <div class="card"><b>${ppl.length?'Идут '+people(ppl.length):'Пока никто не записался'}</b>
+      ${ppl.map(p=>`<button class="row" data-a="person" data-v="${p.id}" style="border:none;background:none;padding:2px 0;justify-content:flex-start;text-align:left;min-height:56px">${ava(p)}<span>${esc(p.name)}${p.id===S.user.id?' (вы)':', '+age(p)}${p.seek&&p.id!==S.user.id?`<br><span class="mute">ищет: ${esc(p.seek.toLowerCase())}</span>`:''}</span></button>`).join('')}
+    </div>
+    <button class="btn ${g?'done':''}" data-a="go" data-v="${e.id}">${g?'✓ Вы записаны. Нажмите, чтобы отменить':'Пойду!'}</button>
+    <button class="btn alt" data-a="shareev" data-v="${e.id}">Позвать с собой знакомых</button>
+    ${mine?`<button class="btn danger" data-a="delev" data-v="${e.id}">Отменить встречу</button>`:''}
+  </div>`}
+function newEventView(){const t=new Date();t.setDate(t.getDate()+1);const ds=`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`;
+  return `<div class="scr"><button class="back" data-a="pop">${IC.back} Назад</button><h1 class="h1">Новая встреча</h1>
+  <p class="mute">Позовите людей на прогулку, чай, мастер-класс или в театр. Встречайтесь только в людных местах.</p>
+  <form data-f="newev" style="display:flex;flex-direction:column;gap:14px">
+    <label class="field">Название<input id="e_title" maxlength="100" required placeholder="Прогулка по набережной"></label>
+    <label class="field">Тема<select id="e_cat">${CATS.map(c=>`<option>${c}</option>`).join('')}</select></label>
+    <div class="grid2"><label class="field">Дата<input id="e_date" type="date" value="${ds}" min="${new Date().toISOString().slice(0,10)}" required></label>
+    <label class="field">Время<input id="e_time" type="time" value="12:00" required></label></div>
+    <label class="field">Место<input id="e_place" maxlength="160" required placeholder="Парк, вход у фонтана"></label>
+    <label class="field">Город<input id="e_city" maxlength="60" value="${esc(S.me.city||'')}"></label>
+    <label class="field">Цена<input id="e_price" maxlength="40" placeholder="бесплатно"></label>
+    <label class="field">Подробности<textarea id="e_desc" maxlength="1500" placeholder="Что будем делать, что взять с собой"></textarea></label>
+    <button class="btn" ${S.busy?'disabled':''}>${S.busy?'Сохраняем…':'Опубликовать встречу'}</button></form></div>`}
+
+// ===== Экраны: люди =====
+function peopleView(){if(!allPeople)return `<div class="scr"><h1 class="h1">Люди рядом</h1><div class="empty">Загрузка…</div></div>`;
+  const left=allPeople.filter(p=>!skips.includes(p.id));
+  if(!left.length)return `<div class="scr"><h1 class="h1">Люди рядом</h1><div class="empty">${allPeople.length?'Вы посмотрели всех.<br>Загляните позже — люди приходят каждый день.':'Здесь скоро появятся люди.<br>Расскажите о приложении друзьям и соседям!'}</div>
+    ${allPeople.length?'<button class="btn alt" data-a="unskip">Посмотреть всех ещё раз</button>':''}<button class="btn alt" data-a="invite">Пригласить друзей</button></div>`;
+  return `<div class="scr"><h1 class="h1">Люди рядом</h1><div class="mute">Вы ищете: ${esc((S.me.seek||'компанию').toLowerCase())}</div>${personCard(left[0],true)}</div>`}
+function personCard(p,deck){const evs=S.events.filter(e=>e.event_attendees.some(a=>a.user_id===p.id)),both=evs.find(e=>e.event_attendees.some(a=>a.user_id===S.user.id)),u=avaUrl(p);
+  return `<div class="card" style="padding:0;overflow:hidden">
+    <div class="big-ph" style="border-radius:0;background:${col(p.id)}">${u?`<img src="${esc(u)}" alt="Фото: ${esc(p.name)}">`:esc(p.name[0])}${p.verified?'<span class="ok">✓ Проверен</span>':''}</div>
+    <div style="padding:4px 16px 16px;display:flex;flex-direction:column;gap:8px">
+      <h2 class="h2">${esc(p.name)}${p.birth_year?', '+age(p):''}</h2>
+      ${p.city?`<div class="mute">${esc(p.city)}</div>`:''}
+      ${p.about?`<p style="white-space:pre-wrap">${esc(p.about)}</p>`:''}
+      ${p.seek?`<div><b>Ищет:</b> ${esc(p.seek.toLowerCase())}</div>`:''}
+      ${(p.interests||[]).length?`<div class="tags">${p.interests.map(t=>`<span class="tag ${(S.me.interests||[]).includes(t)?'y':''}">${esc(t)}</span>`).join('')}</div>`:''}
+      ${both?`<button class="tip" data-a="open" data-v="${both.id}" style="font-weight:600">Вы оба идёте: ${esc(both.title)}, ${when(both.starts_at).toLowerCase()}</button>`:evs[0]?`<button class="tip" data-a="open" data-v="${evs[0].id}" style="font-weight:600">${esc(p.name)} идёт: ${esc(evs[0].title)}, ${when(evs[0].starts_at).toLowerCase()}</button>`:''}
+    </div></div>
+    <div class="grid2">${deck?`<button class="btn alt" data-a="skip" data-v="${p.id}">Дальше</button>`:`<button class="btn alt" data-a="report" data-v="${p.id}">Пожаловаться</button>`}<button class="btn" data-a="write" data-v="${p.id}">Написать</button></div>`}
+function personView(id){const p=S.profiles[id];if(!p)return `<div class="scr"><button class="back" data-a="pop">${IC.back} Назад</button><div class="empty">Человек не найден</div></div>`;
+  if(id===S.user.id)return profileView();
+  return `<div class="scr"><button class="back" data-a="pop">${IC.back} Назад</button>${personCard(p,false)}</div>`}
+
+// ===== Экраны: письма и чат =====
+function lettersView(){
+  return `<div class="scr"><h1 class="h1">Письма</h1>
+  ${S.convs.length?`<div class="list">${S.convs.slice().sort((a,b)=>new Date(S.lastMsg[b.id]?.created_at||b.created_at)-new Date(S.lastMsg[a.id]?.created_at||a.created_at)).map(c=>{const p=S.profiles[other(c)]||{name:'Пользователь удалён'},m=S.lastMsg[c.id],un=S.unread[c.id];
+    return `<button data-a="chat" data-v="${c.id}">${ava(p,52)}<span style="flex:1"><b>${esc(p.name)}</b><br><span class="mute">${m?(m.sender_id===S.user.id?'Вы: ':'')+(m.body?esc(m.body.slice(0,60)):'Фото'):'Напишите первое сообщение'}</span></span>${un?`<span class="tag y">${un}</span>`:''}</button>`}).join('')}</div>`
+  :`<div class="empty">Писем пока нет.<br>Загляните в раздел «Люди» или запишитесь на встречу — там тоже можно познакомиться.</div>`}</div>`}
+function chatView(){const c=S.chat,p=S.profiles[other(c)]||{name:'Пользователь',id:''};let last='';
+  const body=S.msgs.map(m=>{const dl=dayLabel(m.created_at),sep=dl!==last?`<div class="day">${dl}</div>`:'';last=dl;
+    const img=m.photo_path?(S.signed[m.photo_path]?`<img src="${esc(S.signed[m.photo_path])}" alt="Фото">`:'<span>Фото загружается…</span>'):'';
+    return sep+`<div class="m ${m.sender_id===S.user.id?'me':''}">${img}${m.body?esc(m.body):''}<time>${hm(m.created_at)}</time></div>`}).join('');
+  return `<div class="chathead"><button class="back" data-a="pop" aria-label="Назад">${IC.back}</button>
+    <button data-a="person" data-v="${esc(p.id)}" style="border:none;background:none;display:flex;align-items:center;gap:10px;flex:1;text-align:left;padding:0">${ava(p,44)}<span><b>${esc(p.name)}</b>${p.verified?'<br><span class="mute" style="color:var(--g)">проверен</span>':''}</span></button>
+    <button class="round soft" data-a="chatmenu" aria-label="Ещё">${IC.more}</button></div>
+  <div class="scr" id="chatscr" style="padding-top:14px">
+    ${S.msgs.length<4?`<div class="tip"><b>Совет «Увидимся 60+»</b>Первую встречу назначайте в людном месте. Никогда не переводите деньги и не называйте коды из СМС людям из приложения.</div>`:''}
+    <div class="msgs">${body||'<div class="empty">Напишите первое сообщение — например, о встрече, куда вы оба собираетесь.</div>'}</div>
+  </div>
+  <form class="composer" data-f="msg">
+    <label class="round soft upl" aria-label="Отправить фото">${IC.cam}<input class="vh" type="file" accept="image/*" data-up="chat"></label>
+    <label for="tx" class="vh">Сообщение</label><textarea id="tx" rows="1" maxlength="2000" placeholder="Написать…"></textarea>
+    <button class="round" aria-label="Отправить">${IC.send}</button></form>`}
+
+// ===== Экраны: профиль =====
+function profileView(){const m=S.me,u=avaUrl(m),pv=S.priv||{};
+  return `<div class="scr">
+    <div class="row" style="justify-content:flex-start;gap:16px"><span class="ava" style="width:96px;height:96px;font-size:40px;background:${col(m.id)}">${u?`<img src="${esc(u)}" alt="Ваше фото">`:esc(m.name[0])}</span>
+      <div><h1 class="h1">${esc(m.name)}</h1><div class="mute">${m.birth_year?age(m)+' · ':''}${esc(m.city||'')}</div></div></div>
+    <label class="btn alt upl">${IC.cam}${u?'Сменить фото':'Добавить фото'}<input class="vh" type="file" accept="image/*" data-up="me"></label>
+    <form data-f="profile" style="display:flex;flex-direction:column;gap:14px">
+      <label class="field">Имя<input id="p_name" maxlength="40" value="${esc(m.name)}" required></label>
+      <label class="field">Город<input id="p_city" maxlength="60" value="${esc(m.city||'')}"></label>
+      <label class="field">О себе<textarea id="p_about" maxlength="600">${esc(m.about||'')}</textarea></label>
+      <label class="field">Ищу<select id="p_seek">${SEEK.map(s=>`<option ${m.seek===s?'selected':''}>${s}</option>`).join('')}</select></label>
+      <div class="field">Интересы<div class="tags">${INTERESTS.map(t=>`<button type="button" class="chip ${(m.interests||[]).includes(t)?'on':''}" data-a="pi" data-v="${t}" aria-pressed="${(m.interests||[]).includes(t)}">${t}</button>`).join('')}</div></div>
+      <label class="field">Доверенный человек<input id="p_fam" maxlength="80" value="${esc(pv.family_contact||'')}" placeholder="Например: дочь Ольга, +7 900 …"><small>Его видно только вам. Кнопка «Сообщить родным» в переписке подставит эти данные.</small></label>
+      <button class="btn">Сохранить</button></form>
+    <button class="opt ${pv.big_font?'on':''}" data-a="big" aria-pressed="${!!pv.big_font}">Крупный шрифт: ${pv.big_font?'включён':'выключен'}</button>
+    <div class="tip"><b>Как поставить на экран «Домой»</b>В Safari нажмите кнопку «Поделиться» (квадрат со стрелкой) → «На экран "Домой"» → «Добавить».</div>
+    ${SUPPORT_PHONE?`<div class="tip"><b>Нужна помощь?</b>Позвоните в поддержку: <a href="tel:${esc(SUPPORT_PHONE.replace(/[^\d+]/g,''))}">${esc(SUPPORT_PHONE)}</a></div>`:''}
+    <button class="btn alt" data-a="invite">Пригласить друзей</button>
+    <button class="btn alt" data-a="logout">Выйти</button>
+    <button class="btn danger" data-a="delacc">Удалить анкету</button>
+  </div>`}
+
+// ===== Отрисовка =====
+const top=()=>S.stack[S.stack.length-1];
+function render(keepScroll){
+  if(!S.user){app.innerHTML=authView();return}
+  if(!S.me){app.innerHTML=onbView();return}
+  const v=top();const sc=keepScroll?app.querySelector('.scr')?.scrollTop:0;let html;
+  if(v?.t==='chat'){app.innerHTML=chatView();const s=document.getElementById('chatscr');s.scrollTop=s.scrollHeight;return}
+  if(v?.t==='ev')html=eventView(v.id);else if(v?.t==='p')html=personView(v.id);else if(v?.t==='newev')html=newEventView();
+  else html={afisha:afishaView,people:peopleView,letters:lettersView,profile:profileView}[S.tab]();
+  const un=Object.values(S.unread).reduce((a,b)=>a+b,0);
+  const tabs=[['afisha','Афиша',IC.cal],['people','Люди',IC.ppl],['letters','Письма',IC.msg],['profile','Я',IC.me]];
+  app.innerHTML=html+`<nav class="tabs" aria-label="Разделы">${tabs.map(([k,l,i])=>`<button class="${S.tab===k&&!v?'on':''}" data-a="tab" data-v="${k}" ${S.tab===k?'aria-current="page"':''}>${i}${l}${k==='letters'&&un?`<span class="dot">${un}</span>`:''}</button>`).join('')}</nav>`;
+  if(keepScroll){const s=app.querySelector('.scr');if(s)s.scrollTop=sc}}
+function push(v){S.stack.push(v);render()}
+function sheet(html){const d=document.createElement('div');d.className='sheet';d.innerHTML=`<div role="dialog" aria-modal="true">${html}<button class="btn alt" data-x>Закрыть</button></div>`;
+  d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-x]'))d.remove()});document.body.appendChild(d);return d}
+
+// ===== Действия =====
+async function openChat(convId){const c=S.convs.find(x=>x.id===convId);if(!c){await loadConvs()}S.chat=S.convs.find(x=>x.id===convId);if(!S.chat)return toast('Переписка не найдена');
+  const {data,error}=await sb.from('messages').select('*').eq('conversation_id',convId).order('created_at').limit(500);if(error)return fail(error);
+  S.msgs=data;await signChat(data.map(m=>m.photo_path));if(top()?.t!=='chat')S.stack.push({t:'chat',id:convId});render();markRead()}
+async function markRead(){const ids=S.msgs.filter(m=>m.sender_id!==S.user.id&&!m.read_at).map(m=>m.id);if(!ids.length)return;
+  await sb.from('messages').update({read_at:new Date().toISOString()}).in('id',ids);delete S.unread[S.chat.id]}
+async function sendMsg(body,photo){const c=S.chat;let photo_path=null;
+  if(photo){photo_path=`${c.id}/${S.user.id}-${Date.now()}.jpg`;const {error}=await sb.storage.from('chat').upload(photo_path,photo,{contentType:'image/jpeg'});if(error)return fail(error,'Не удалось отправить фото');await signChat([photo_path])}
+  const {data,error}=await sb.from('messages').insert({conversation_id:c.id,body:body||null,photo_path}).select().single();if(error)return fail(error,'Не удалось отправить. Возможно, собеседник ограничил переписку.');
+  if(!S.msgs.some(m=>m.id===data.id))S.msgs.push(data);S.lastMsg[c.id]=data;render()}
+async function share(text){try{if(navigator.share){await navigator.share({text});return}}catch(e){if(e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(text);toast('Текст скопирован — вставьте его в сообщение')}catch(e){toast(text)}}
+
+app.addEventListener('click',async ev=>{const b=ev.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,v=b.dataset.v;
+  try{
+  if(a==='authback'){S.auth={step:'phone',phone:S.auth.phone,err:''};render()}
+  else if(a==='resend'){await sendCode(S.auth.phone)}
+  else if(a==='og'){S.onb.d.gender=v;saveOnb1(false);render()}
+  else if(a==='oi'){const i=S.onb.d.interests;S.onb.d.interests=i.includes(v)?i.filter(x=>x!==v):[...i,v];render()}
+  else if(a==='os'){S.onb.d.seek=v;S.onb.d.about=document.getElementById('o_about')?.value;render()}
+  else if(a==='onext'){if(+v===3&&!S.onb.d.interests.length)return toast('Выберите хотя бы одно занятие');if(+v===4){S.onb.d.about=document.getElementById('o_about').value.trim();if(!S.onb.d.seek)return toast('Выберите, кого хотели бы встретить')}S.onb.step=+v;render()}
+  else if(a==='ofinish')await finishOnb();
+  else if(a==='tab'){S.tab=v;S.stack=[];render();if(v==='people'){await loadPeople();render()}else if(v==='letters'){await loadConvs();render()}else if(v==='afisha'){await loadEvents();render()}}
+  else if(a==='pop'){S.stack.pop();if(!top()||top().t!=='chat')S.chat=null;render();if(S.tab==='letters'&&!top()){await loadConvs();render()}}
+  else if(a==='filter'){S.filter=v;render()}
+  else if(a==='open')push({t:'ev',id:+v});
+  else if(a==='person')push({t:'p',id:v});
+  else if(a==='newev')push({t:'newev'});
+  else if(a==='go'){const e=S.events.find(x=>x.id===+v),g=e.event_attendees.some(x=>x.user_id===S.user.id);b.disabled=true;
+    const r=g?await sb.from('event_attendees').delete().eq('event_id',e.id).eq('user_id',S.user.id):await sb.from('event_attendees').insert({event_id:e.id});
+    if(r.error)return fail(r.error);await loadEvents();render(true);toast(g?'Запись отменена':'Записали! Увидимся на встрече.')}
+  else if(a==='shareev'){const e=S.events.find(x=>x.id===+v);await share(`Пойдём со мной: «${e.title}», ${when(e.starts_at).toLowerCase()}, ${e.place}${e.city?', '+e.city:''}. Нашла в приложении «Увидимся 60+»: ${location.origin+location.pathname}`)}
+  else if(a==='delev'){const d=sheet(`<h2 class="h2">Отменить встречу?</h2><p>Она исчезнет из афиши у всех, кто записался.</p><button class="btn danger" data-y>Да, отменить</button>`);
+    d.querySelector('[data-y]').onclick=async()=>{d.remove();const {error}=await sb.from('events').delete().eq('id',+v);if(error)return fail(error);S.stack.pop();await loadEvents();render();toast('Встреча отменена')}}
+  else if(a==='skip'){skips.push(v);ls.set('uvid_skips',skips.slice(-500));render()}
+  else if(a==='unskip'){skips=[];ls.set('uvid_skips',[]);render()}
+  else if(a==='write'){b.disabled=true;const {data,error}=await sb.rpc('start_conversation',{other:v});if(error)return fail(error,'Не получилось начать переписку');await loadConvs();S.tab='letters';S.stack=[];await openChat(data)}
+  else if(a==='chat')await openChat(+v);
+  else if(a==='chatmenu'){const p=S.profiles[other(S.chat)];const fam=S.priv?.family_contact;
+    const d=sheet(`<h2 class="h2">${esc(p?.name||'')}</h2>
+      <button class="btn alt" data-k="fam">Сообщить родным о встрече</button>
+      <button class="btn alt" data-k="rep">Пожаловаться</button>
+      <button class="btn danger" data-k="blk">Заблокировать</button>`);
+    d.querySelector('[data-k=fam]').onclick=()=>{d.remove();share(`Я собираюсь встретиться с человеком из приложения «Увидимся 60+»: ${p?.name||''}${p?.birth_year?', '+age(p)+' лет':''}. Место и время: ___. Если не выйду на связь, позвони мне.`);if(!fam)toast('Совет: укажите доверенного человека в разделе «Я»')};
+    d.querySelector('[data-k=rep]').onclick=()=>{d.remove();reportSheet(p.id)};
+    d.querySelector('[data-k=blk]').onclick=async()=>{const {error}=await sb.from('blocks').insert({blocked:p.id});if(error&&error.code!=='23505')return fail(error);d.remove();S.stack=[];S.chat=null;await loadConvs();render();toast('Человек заблокирован. Он больше не сможет вам писать.')}}
+  else if(a==='report')reportSheet(v);
+  else if(a==='pi'){const i=S.me.interests||[];S.me.interests=i.includes(v)?i.filter(x=>x!==v):[...i,v];b.classList.toggle('on');b.setAttribute('aria-pressed',S.me.interests.includes(v))}
+  else if(a==='big'){const nb=!S.priv?.big_font;const {data,error}=await sb.from('profile_private').upsert({user_id:S.user.id,big_font:nb,family_contact:S.priv?.family_contact??null}).select().single();if(error)return fail(error);S.priv=data;setFont(nb);render(true)}
+  else if(a==='invite')await share(`Приглашаю в «Увидимся 60+» — встречи, клубы и прогулки рядом с домом: ${location.origin+location.pathname}`);
+  else if(a==='logout'){await sb.auth.signOut();location.reload()}
+  else if(a==='delacc'){const d=sheet(`<h2 class="h2">Удалить анкету?</h2><p>Удалятся ваши фото, переписка, встречи и записи. Это нельзя отменить.</p><button class="btn danger" data-y>Удалить навсегда</button>`);
+    d.querySelector('[data-y]').onclick=async()=>{const uid=S.user.id;
+      for(const c of S.convs){const {data:cf}=await sb.storage.from('chat').list(String(c.id),{search:uid,limit:1000});const mine=(cf||[]).filter(f=>f.name.startsWith(uid));if(mine.length)await sb.storage.from('chat').remove(mine.map(f=>`${c.id}/${f.name}`))}
+      const {data:fl}=await sb.storage.from('avatars').list(uid);if(fl?.length)await sb.storage.from('avatars').remove(fl.map(f=>`${uid}/${f.name}`));
+      const {error}=await sb.from('profiles').delete().eq('id',uid);if(error)return fail(error);
+      await sb.auth.signOut();location.reload()}}
+  }catch(e){fail(e)}finally{if(b.isConnected&&b.disabled&&!S.busy)b.disabled=false}
+});
+function reportSheet(uid){const d=sheet(`<h2 class="h2">Пожаловаться</h2><p class="mute">Модератор проверит анкету. Человек не узнает, кто пожаловался.</p>
+  ${['Просит деньги','Грубит или пристаёт','Чужие фото, обман','Реклама или спам'].map(r=>`<button class="opt" data-r="${r}">${r}</button>`).join('')}`);
+  d.querySelectorAll('[data-r]').forEach(x=>x.onclick=async()=>{const {error}=await sb.from('reports').insert({reported:uid,reason:x.dataset.r});d.remove();if(error)return fail(error);toast('Спасибо! Жалоба отправлена модератору.')})}
+
+// ===== Формы =====
+let waitT;
+async function sendCode(phone){S.auth.busy=true;S.auth.err='';render();
+  const {error}=await sb.auth.signInWithOtp({phone});S.auth.busy=false;
+  if(error){S.auth.err=/rate|seconds/i.test(error.message)?'Слишком часто. Подождите минуту и попробуйте снова.':'Не удалось отправить СМС. Проверьте номер или попробуйте позже.';console.error(error);render();return}
+  S.auth.step='code';S.auth.phone=phone;S.auth.wait=60;render();clearInterval(waitT);
+  waitT=setInterval(()=>{S.auth.wait--;const r=app.querySelector('[data-a=resend]');if(r){r.disabled=S.auth.wait>0;r.textContent=S.auth.wait>0?`Отправить ещё раз через ${S.auth.wait} с`:'Отправить код ещё раз'}if(S.auth.wait<=0)clearInterval(waitT)},1000);
+  setTimeout(()=>document.getElementById('cd')?.focus(),50)}
+function saveOnb1(strict){const g=id=>document.getElementById(id);if(!g('o_name'))return true;const d=S.onb.d;
+  d.name=g('o_name').value.trim();d.birth_year=+g('o_by').value||'';d.city=g('o_city').value.trim();
+  if(!strict)return true;if(!d.name)return toast('Напишите, как к вам обращаться'),false;
+  if(!(d.birth_year>=1920&&d.birth_year<=1975))return toast('Проверьте год рождения'),false;if(!d.gender)return toast('Выберите: женщина или мужчина'),false;return true}
+async function uploadAvatar(blob){const path=`${S.user.id}/${Date.now()}.jpg`;const {error}=await sb.storage.from('avatars').upload(path,blob,{contentType:'image/jpeg'});if(error)throw error;return path}
+async function finishOnb(){if(S.busy)return;S.busy=true;render();const d=S.onb.d;
+  try{let photo_path=null;if(d.photoBlob)photo_path=await uploadAvatar(d.photoBlob);
+    const {error}=await sb.from('profiles').insert({id:S.user.id,name:d.name,birth_year:d.birth_year,gender:d.gender,city:d.city,interests:d.interests,seek:d.seek,about:d.about||null,photo_path});
+    if(error)throw error;await sb.from('profile_private').upsert({user_id:S.user.id,big_font:ls.get('uvid_big',false)});
+    await loadMe();await Promise.all([loadEvents(),loadConvs()]);await subscribe();S.busy=false;render();toast('Добро пожаловать! Вот что происходит рядом.')}
+  catch(e){S.busy=false;render();fail(e,'Не удалось сохранить анкету. Попробуйте ещё раз.')}}
+
+app.addEventListener('submit',async ev=>{ev.preventDefault();const f=ev.target.dataset.f,g=id=>document.getElementById(id);
+  try{
+  if(f==='test'){const p=normPhone(g('ph').value),pin=g('pin').value.replace(/\D/g,'');S.auth.phone=g('ph').value;
+    if(!p){S.auth.err='Введите номер полностью, например +7 900 123-45-67';return render()}
+    if(pin.length!==4){S.auth.err='ПИН-код — это 4 цифры';return render()}
+    S.auth.busy=true;S.auth.err='';render();
+    const {error:fe}=await sb.functions.invoke('test-login',{body:{phone:p.slice(1),pin}});
+    if(fe){S.auth.busy=false;S.auth.err='Нет связи с сервером. Попробуйте ещё раз.';console.error(fe);return render()}
+    const {error}=await sb.auth.signInWithPassword({email:`${p.slice(1)}@phone.uvidimsya.test`,password:`uvid60-${pin}`});S.auth.busy=false;
+    if(error){S.auth.err='Неверный ПИН-код для этого номера.';return render()}
+    await start()}
+  else if(f==='phone'){const p=normPhone(g('ph').value);S.auth.phone=g('ph').value;if(!p){S.auth.err='Введите номер полностью, например +7 900 123-45-67';return render()}await sendCode(p)}
+  else if(f==='code'){const t=g('cd').value.replace(/\D/g,'');if(t.length!==6){S.auth.err='Код состоит из 6 цифр';return render()}
+    S.auth.busy=true;S.auth.err='';render();const {error}=await sb.auth.verifyOtp({phone:S.auth.phone,token:t,type:'sms'});S.auth.busy=false;
+    if(error){S.auth.err='Код не подошёл. Проверьте цифры или запросите новый.';return render()}await start()}
+  else if(f==='onb1'){if(saveOnb1(true)){S.onb.step=2;render()}}
+  else if(f==='newev'){if(S.busy)return;const starts=new Date(`${g('e_date').value}T${g('e_time').value}`);if(isNaN(starts)||starts<new Date())return toast('Проверьте дату и время — они должны быть в будущем');
+    S.busy=true;const row={title:g('e_title').value.trim(),category:g('e_cat').value,starts_at:starts.toISOString(),place:g('e_place').value.trim(),city:g('e_city').value.trim()||null,price:g('e_price').value.trim()||null,description:g('e_desc').value.trim()||null};
+    const {data,error}=await sb.from('events').insert(row).select().single();
+    if(error){S.busy=false;return fail(error,'Не удалось сохранить. Проверьте, что название и место заполнены.')}
+    await sb.from('event_attendees').insert({event_id:data.id});await loadEvents();S.busy=false;S.stack=[{t:'ev',id:data.id}];render();toast('Встреча опубликована! Вы записаны на неё.')}
+  else if(f==='profile'){const row={name:g('p_name').value.trim(),city:g('p_city').value.trim()||null,about:g('p_about').value.trim()||null,seek:g('p_seek').value,interests:S.me.interests||[]};if(!row.name)return toast('Имя не может быть пустым');
+    const {error}=await sb.from('profiles').update(row).eq('id',S.user.id);if(error)return fail(error);
+    const {data:pv,error:e2}=await sb.from('profile_private').upsert({user_id:S.user.id,family_contact:g('p_fam').value.trim()||null,big_font:!!S.priv?.big_font}).select().single();if(e2)return fail(e2);
+    S.priv=pv;Object.assign(S.me,row);toast('Сохранено')}
+  else if(f==='msg'){const t=g('tx'),body=t.value.trim();if(!body)return;t.value='';await sendMsg(body)}
+  }catch(e){S.busy=false;fail(e)}});
+
+app.addEventListener('change',async ev=>{const i=ev.target;if(!i.dataset?.up)return;const file=i.files?.[0];if(!file)return;
+  try{const blob=await shrink(file,i.dataset.up==='chat'?1280:800);
+    if(i.dataset.up==='onb'){saveOnb1(false);if(S.onb.d.photoPreview)URL.revokeObjectURL(S.onb.d.photoPreview);S.onb.d.photoBlob=blob;S.onb.d.photoPreview=URL.createObjectURL(blob);render()}
+    else if(i.dataset.up==='me'){toast('Загружаем фото…');const old=S.me.photo_path,path=await uploadAvatar(blob);
+      const {error}=await sb.from('profiles').update({photo_path:path}).eq('id',S.user.id);if(error)throw error;if(old)sb.storage.from('avatars').remove([old]);S.me.photo_path=path;render(true);toast('Фото сохранено')}
+    else if(i.dataset.up==='chat'){toast('Отправляем фото…');await sendMsg(null,blob)}}
+  catch(e){fail(e,e.message==='type'||e.message==='read'?'Не получилось открыть этот файл. Выберите фотографию.':'Не удалось загрузить фото. Попробуйте ещё раз.')}});
+
+app.addEventListener('input',ev=>{if(ev.target.id==='tx'){const t=ev.target;t.style.height='auto';t.style.height=Math.min(140,t.scrollHeight)+'px'}
+  if(ev.target.id==='cd'&&ev.target.value.replace(/\D/g,'').length===6)ev.target.form.requestSubmit()});
+
+// ===== Живые сообщения =====
+let chan;
+async function subscribe(){if(chan)sb.removeChannel(chan);
+  const {data:{session}}=await sb.auth.getSession();if(session)sb.realtime.setAuth(session.access_token);
+  chan=sb.channel('msgs').on('postgres_changes',{event:'INSERT',schema:'public',table:'messages'},async ({new:m})=>{
+    S.lastMsg[m.conversation_id]=m;
+    if(S.chat&&m.conversation_id===S.chat.id&&top()?.t==='chat'){if(!S.msgs.some(x=>x.id===m.id)){S.msgs.push(m);await signChat([m.photo_path]);render();markRead()}}
+    else if(m.sender_id!==S.user.id){S.unread[m.conversation_id]=(S.unread[m.conversation_id]||0)+1;if(!S.convs.some(c=>c.id===m.conversation_id))await loadConvs();render(true);toast('Новое сообщение')}
+  }).subscribe()}
+
+async function start(){
+  await loadMe();
+  if(S.user&&S.me){await Promise.all([loadEvents(),loadConvs()]);await subscribe()}
+  render()}
+sb.auth.onAuthStateChange((e)=>{if(e==='SIGNED_OUT'){S.user=null;S.me=null;render()}});
+document.addEventListener('visibilitychange',async()=>{if(document.visibilityState==='visible'&&S.me&&!top()){try{await Promise.all([loadEvents(),loadConvs()]);render(true)}catch(e){}}});
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+start().catch(e=>{console.error(e);app.innerHTML='<div class="load" style="padding:24px;text-align:center">Не удалось загрузить.<br>Проверьте интернет и откройте приложение снова.</div>'});
+}
+</script>
+</body>
+</html>
